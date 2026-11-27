@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mens Buddhi</title>
+  <meta name="description" content="The Decision Oracle. Ask a yes or no question. Receive a verdict. Blame the Oracle.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="curtain-l" aria-hidden="true"></div>
+  <div class="curtain-r" aria-hidden="true"></div>
+
+  <main class="temple">
+    <header class="masthead">
+      <h1>The Decision Oracle</h1>
+      <p class="sub">Mens Buddhi, keeper of verdicts, est. some time ago</p>
+      <div class="tabs" role="tablist" aria-label="Services of the Oracle">
+        <button type="button" role="tab" id="tab-oracle" aria-controls="panel-oracle" aria-selected="true">Consult the Oracle</button>
+        <button type="button" role="tab" id="tab-excuse" aria-controls="panel-excuse" aria-selected="false" tabindex="-1">Excuse foundry</button>
+      </div>
+    </header>
+
+    <section id="panel-oracle" role="tabpanel" aria-labelledby="tab-oracle">
+      <form id="ask-form" class="ask" novalidate>
+        <label for="question">Your question, mortal</label>
+        <div class="ask-row">
+          <input id="question" type="text" maxlength="140" placeholder="Should I text them back?" autocomplete="off">
+          <button type="submit" id="ask-btn">Consult</button>
+        </div>
+        <p id="ask-error" class="error" role="alert"></p>
+
+        <fieldset class="moods">
+          <legend>The Oracle's mood today</legend>
+          <label><input type="radio" name="mood" value="serene" checked><span>Serene</span></label>
+          <label><input type="radio" name="mood" value="melodramatic"><span>Melodramatic</span></label>
+          <label><input type="radio" name="mood" value="petty"><span>Petty</span></label>
+          <label><input type="radio" name="mood" value="sleepy"><span>Underslept</span></label>
+          <label><input type="radio" name="mood" value="bureaucratic"><span>Bureaucratic</span></label>
+        </fieldset>
+      </form>
+
+      <div class="altar" id="altar" data-state="idle">
+        <div class="candle c1" aria-hidden="true"><i></i></div>
+        <div class="orb" aria-hidden="true">
+          <div class="mist"></div>
+          <div class="eye"><div class="iris"></div></div>
+        </div>
+        <div class="candle c2" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="ritual" id="ritual" aria-live="polite"></div>
+
+      <div class="verdict" id="verdict" hidden>
+        <p class="answer" id="answer"></p>
+        <p class="gloss" id="gloss"></p>
+        <div class="meter">
+          <div class="meter-head">
+            <span id="meter-label">Confidence</span>
+            <span id="meter-value">0%</span>
+          </div>
+          <div class="meter-track" role="meter" aria-labelledby="meter-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+            <div class="meter-fill" id="meter-fill"></div>
+          </div>
+          <p class="fine" id="meter-note"></p>
+        </div>
+      </div>
+
+      <details class="ledger">
+        <summary>The ledger of past verdicts</summary>
+        <ol id="ledger"></ol>
+        <p id="ledger-empty" class="fine">Nothing recorded yet. The Oracle has a clean conscience.</p>
+      </details>
+    </section>
+
+    <section id="panel-excuse" role="tabpanel" aria-labelledby="tab-excuse" hidden>
+      <p class="intro">Late again? The foundry casts a fresh excuse from the finest grammatical parts. Each one is unique, and none of them will work.</p>
+      <div class="excuse-controls">
+        <label for="plaus">Plausibility</label>
+        <input type="range" id="plaus" min="0" max="2" step="1" value="1" aria-valuetext="Stretching it">
+        <output id="plaus-out" for="plaus">Stretching it</output>
+        <label class="inline"><input type="checkbox" id="formal"> Make it formal</label>
+      </div>
+      <blockquote class="excuse" id="excuse" aria-live="polite"></blockquote>
+      <div class="excuse-actions">
+        <button type="button" id="forge">Cast another excuse</button>
+        <button type="button" id="copy-excuse">Copy it</button>
+        <span id="copied" class="fine" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>The Oracle is for entertainment. It has never been right on purpose.</p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
