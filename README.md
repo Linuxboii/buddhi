@@ -1,10 +1,10 @@
-# Mens Buddhi
+# Buddhi
 
 The Decision Oracle: an overdramatic answer to every yes-or-no question, plus a foundry for excuses about being late.
 
 ## The name
 
-*Mens* is Latin for mind. *Buddhi* (बुद्धि) is Sanskrit for intellect, the faculty that decides. Together they make a very grand name for something that mostly says "Fine. Yes".
+*Buddhi* (बुद्धि) is Sanskrit for intellect, the faculty of the mind that discerns and decides. It is a very grand name for something that mostly says "Fine. Yes".
 
 ## Features
 

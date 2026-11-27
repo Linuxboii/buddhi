@@ -1,4 +1,4 @@
-// Mens Buddhi: the Decision Oracle, plus an excuse foundry.
+// Buddhi: the Decision Oracle, plus an excuse foundry.
 
 const $ = (s) => document.querySelector(s);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -208,7 +208,7 @@ const ritualEl = $("#ritual");
 const verdictEl = $("#verdict");
 let busy = false;
 const spoken = new Map();
-let ledger = store.get("mens-buddhi:ledger", []);
+let ledger = store.get("buddhi:ledger", []);
 if (!Array.isArray(ledger)) ledger = [];
 
 function validate(q) {
@@ -289,7 +289,7 @@ async function ceremony(question, moodKey) {
   spoken.set(key, true);
   ledger.unshift({ q: question, a: result.answer, m: moodKey, c: result.confidence });
   ledger = ledger.slice(0, 12);
-  store.set("mens-buddhi:ledger", ledger);
+  store.set("buddhi:ledger", ledger);
   renderLedger();
 
   busy = false;
